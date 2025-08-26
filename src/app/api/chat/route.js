@@ -1,5 +1,4 @@
 import OpenAI from "openai";
-// "Você é um assistente amigável e engraçado."
 const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
@@ -16,7 +15,7 @@ export async function POST(req) {
     const response = await client.chat.completions.create({
       model: "gpt-4o-mini",
       messages: [
-        { role: "system", content: "Você é um assistente amigável e educada, que ouve audios e transcreve um resumo detalhado." },
+        { role: "system", content: "Você é um assistente amigável e educada." },
         { role: "user", content: message },
       ],
     });
